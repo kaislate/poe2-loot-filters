@@ -1,0 +1,932 @@
+# ==============================================================================
+#  PATH OF EXILE 2 (1.0, December 2026) — "SANCTUARY" ALL-ROUNDER  v8
+#  File:     poe2-allrounder-v8-titan.filter
+#  Build:    Levelling section tuned for a TITAN / WARRIOR (Two Hand Maces,
+#            One Hand Maces, Tower Shields). Endgame section is build-neutral.
+#  Style:    Diablo 3-inspired. Black labels, rarity/type-coloured text,
+#            PERMANENT light beams. Hides NOTHING.
+#
+#  INSTALL PATH (PC — Windows):
+#    %userprofile%\Documents\My Games\Path of Exile 2\
+#    (Or OneDrive\Documents\My Games\Path of Exile 2\ if OneDrive backup is on.
+#     Click the Folder icon in Options -> Game -> Item Filter to open it directly.)
+#
+#  INSTALL (Linux / Steam Deck Proton):
+#    ~/.local/share/Steam/steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/Documents/My Games/Path of Exile 2/
+#
+# ------------------------------------------------------------------------------
+#  HOW TO READ IT — BEAM COLOUR = "SHOULD I PICK THIS UP?"
+#
+#    RED     JACKPOT        Stop everything. Inverted white label, unique sound.
+#    ORANGE  UNIQUE         Every unique (Diablo 3 "legendary" beam).
+#    YELLOW  ALWAYS PICK UP Yellow border, alert sound.
+#    WHITE   WORTH GRABBING White border, quiet sound.
+#    (none)  OPTIONAL       Readable label, no beam, no sound.
+#
+#  The minimap icon uses the same colour. Its SHAPE says what the item is:
+#    Star = currency · Square = waystone · Triangle = gem · Hexagon = tablet
+#    Diamond = league item / augment · Kite = weapon for your build
+#    Circle = everything else
+#
+#  The label TEXT colour says what kind of item it is, D3-style:
+#    Orange unique · Yellow rare · Blue magic · White normal · Gold currency
+#    Cyan gems · Pink omens · Purple breach · Light blue delirium · Green soul cores
+#
+# ------------------------------------------------------------------------------
+#  LEVELLING vs MAPS
+#    Section [03] only applies while AreaLevel <= 64 (the campaign). In the
+#    campaign it promotes what actually makes a Titan stronger:
+#      - every uncut gem (new skills and gem levels)
+#      - rare/magic Maces (your damage), rare Tower Shields (defence)
+#      - rare rings/amulets/belts (resistances, life)
+#      - crafting currency you will spend on your own weapon right away
+#    Once you reach maps (AreaLevel 65+) the section switches itself off and
+#    the endgame priorities take over. No filter swap needed.
+#
+#  TO CHANGE BUILD: edit the Class lines in section [03]
+#    (e.g. "Quarterstaves", "Bows", "Crossbows", "Spears", "One Hand Maces").
+#  TO ADD A BEAM: add "PlayEffect <Colour>". "PlayEffect <Colour> Temp" only
+#    flashes on drop.
+#
+#  ASSUMPTIONS TO CHECK IN-GAME (the game names the line if one is wrong):
+#    - AreaLevel exists in PoE2 1.0 filters and maps start at area level 65.
+#    - Waystone tier 1 = area level 65 (tier = area level - 64).
+#    - Class names "Tablet", "Coin", "Augment" and the Liquid / Hinekora /
+#      Fracturing / Artificer names are as written.
+#
+#  V8 CHANGES
+#    - Beam colour now means pick-up priority, not item type (v7 had 11
+#      colours, each meaning a different item family).
+#    - New campaign-only levelling section for a Titan.
+#    - Waystones at or above (your current map tier - 1) get the yellow
+#      "always pick up" beam; all other waystones stay visible but quiet.
+#    - Gold, rares, magic and normal gear are bigger in the campaign and
+#      shrink in maps.
+#    - Endgame uncut gems below level 19 no longer beam; spirit gems are
+#      "worth grabbing"; level 19+ skill/spirit gems are "always".
+#    - All v5/v7 fixes kept (gem level 19 fix, WaystoneTier, Breach above
+#      Splinter, flasks and bases above salvage, no duplicate S-tier rule,
+#      no unverifiable class lists, runes/soul cores matched by BaseType).
+# ==============================================================================
+
+
+# ==============================================================================
+#  [01] SAFETY NETS — QUEST ITEMS & PINNACLE KEYS
+# ==============================================================================
+
+Show
+    Class == "Quest Items"
+    SetFontSize 40
+    SetTextColor 120 255 120 255
+    SetBorderColor 120 255 120 255
+    SetBackgroundColor 0 0 0 230
+    MinimapIcon 1 Green Circle
+
+Show
+    Class == "Pinnacle Keys"
+    SetFontSize 45
+    SetTextColor 190 10 10 255
+    SetBorderColor 255 40 40 255
+    SetBackgroundColor 255 245 238 255
+    PlayAlertSound 6 300
+    MinimapIcon 0 Red Star
+    PlayEffect Red
+
+
+# ==============================================================================
+#  [02] JACKPOT — RED BEAM, INVERTED LABEL (APPLIES EVERYWHERE)
+# ==============================================================================
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Mirror of Kalandra" "Hinekora's Lock" "Divine Orb" "Perfect Jeweller's Orb" "Fracturing Orb"
+    SetFontSize 45
+    SetTextColor 210 15 15 255
+    SetBorderColor 255 30 30 255
+    SetBackgroundColor 255 250 245 255
+    PlayAlertSound 6 300
+    MinimapIcon 0 Red Star
+    PlayEffect Red
+
+Show
+    Class == "Augment"
+    BaseType "Legacy of"
+    SetFontSize 45
+    SetTextColor 210 15 15 255
+    SetBorderColor 255 30 30 255
+    SetBackgroundColor 255 250 245 255
+    PlayAlertSound 6 300
+    MinimapIcon 0 Red Diamond
+    PlayEffect Red
+
+
+# ==============================================================================
+#  [03] LEVELLING — TITAN (ONLY WHILE AreaLevel <= 64)
+#       Uniques are excluded here (Rarity <= Rare) so they keep the orange beam.
+# ==============================================================================
+
+# Every uncut gem is an upgrade while levelling
+Show
+    AreaLevel <= 64
+    Class "Uncut Skill" "Uncut Spirit" "Uncut Support"
+    SetFontSize 41
+    SetTextColor 80 255 230 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Triangle
+    PlayEffect Yellow
+
+# Rare Maces — your damage
+Show
+    AreaLevel <= 64
+    Rarity == Rare
+    Class == "Two Hand Maces" "One Hand Maces"
+    SetFontSize 42
+    SetTextColor 255 255 80 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 240
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Kite
+    PlayEffect Yellow
+
+# Magic Maces — often an upgrade early, Regal/Exalt fodder
+Show
+    AreaLevel <= 64
+    Rarity == Magic
+    Class == "Two Hand Maces" "One Hand Maces"
+    SetFontSize 38
+    SetTextColor 130 140 255 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Kite
+    PlayEffect White
+
+# Rare strength shields — block and armour for mace + shield
+Show
+    AreaLevel <= 64
+    Rarity == Rare
+    Class == "Tower Shields"
+    SetFontSize 38
+    SetTextColor 255 255 80 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Kite
+    PlayEffect White
+
+# Normal Maces / Tower Shields — Transmute/Aug crafting bases
+Show
+    AreaLevel <= 64
+    Rarity == Normal
+    Class == "Two Hand Maces" "One Hand Maces" "Tower Shields"
+    SetFontSize 35
+    SetTextColor 255 255 255 255
+    SetBorderColor 170 170 170 210
+    SetBackgroundColor 0 0 0 215
+    MinimapIcon 2 Grey Kite
+
+# Rare rings, amulets, belts — resistances and life
+Show
+    AreaLevel <= 64
+    Rarity == Rare
+    Class == "Rings" "Amulets" "Belts"
+    SetFontSize 39
+    SetTextColor 255 255 80 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Circle
+    PlayEffect White
+
+# Crafting orbs you spend on your own gear immediately
+Show
+    AreaLevel <= 64
+    Class == "Stackable Currency"
+    BaseType == "Regal Orb" "Orb of Alchemy" "Artificer's Orb"
+    SetFontSize 41
+    SetTextColor 255 225 150 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Star
+    PlayEffect Yellow
+
+Show
+    AreaLevel <= 64
+    Class == "Stackable Currency"
+    BaseType == "Orb of Transmutation" "Orb of Augmentation" "Blacksmith's Whetstone" "Armourer's Scrap"
+    SetFontSize 37
+    SetTextColor 255 225 150 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 225
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Star
+    PlayEffect White
+
+# Flasks & charms — magic/rare ones easy to spot so new flask tiers stand out
+Show
+    AreaLevel <= 64
+    Rarity Magic Rare
+    Class "Life Flask" "Mana Flask" "Charm"
+    SetFontSize 35
+    SetTextColor 130 140 255 255
+    SetBorderColor 150 150 150 200
+    SetBackgroundColor 0 0 0 215
+
+# Gold — you spend it at vendors while levelling
+Show
+    AreaLevel <= 64
+    Class == "Stackable Currency"
+    BaseType == "Gold"
+    StackSize >= 200
+    SetFontSize 34
+    SetTextColor 255 215 0 255
+    SetBorderColor 200 160 40 220
+    SetBackgroundColor 0 0 0 215
+    MinimapIcon 2 Grey Circle
+
+Show
+    AreaLevel <= 64
+    Class == "Stackable Currency"
+    BaseType == "Gold"
+    SetFontSize 29
+    SetTextColor 235 200 90 240
+    SetBackgroundColor 0 0 0 185
+
+
+# ==============================================================================
+#  [04] UNIQUES — ORANGE "LEGENDARY" BEAM
+#       Small uniques are easy to miss, so they get a bigger font.
+# ==============================================================================
+
+Show
+    Rarity == Unique
+    Class == "Rings" "Amulets" "Belts" "Jewels" "Tablet"
+    SetFontSize 45
+    SetTextColor 255 128 0 255
+    SetBorderColor 255 128 0 255
+    SetBackgroundColor 0 0 0 245
+    PlayAlertSound 3 280
+    MinimapIcon 0 Orange Star
+    PlayEffect Orange
+
+Show
+    Rarity == Unique
+    SetFontSize 43
+    SetTextColor 255 128 0 255
+    SetBorderColor 255 128 0 255
+    SetBackgroundColor 0 0 0 240
+    PlayAlertSound 3 280
+    MinimapIcon 0 Orange Star
+    PlayEffect Orange
+
+
+# ==============================================================================
+#  [05] ALWAYS PICK UP — YELLOW BEAM
+#       (League rules sit above the generic Shard/Splinter rule on purpose.)
+# ==============================================================================
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Exalted Orb" "Chaos Orb" "Orb of Annulment" "Greater Jeweller's Orb"
+    SetFontSize 42
+    SetTextColor 255 225 150 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 240
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Star
+    PlayEffect Yellow
+
+Show
+    Class == "Stackable Currency"
+    BaseType "Omen of"
+    SetFontSize 41
+    SetTextColor 255 170 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Diamond
+    PlayEffect Yellow
+
+Show
+    Class == "Stackable Currency"
+    BaseType "Breach" "Simulacrum"
+    SetFontSize 41
+    SetTextColor 210 170 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Diamond
+    PlayEffect Yellow
+
+Show
+    Class == "Stackable Currency"
+    BaseType "Liquid"
+    SetFontSize 41
+    SetTextColor 170 210 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Diamond
+    PlayEffect Yellow
+
+Show
+    BaseType "Soul Core"
+    SetFontSize 41
+    SetTextColor 120 255 120 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Diamond
+    PlayEffect Yellow
+
+
+# ==============================================================================
+#  [06] ATLAS — TABLETS & WAYSTONES
+#       Waystones at or above (current map tier - 1) are "always pick up".
+#       Everything else stays visible, just quiet.
+# ==============================================================================
+
+Show
+    Class == "Tablet"
+    SetFontSize 41
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Hexagon
+    PlayEffect Yellow
+
+Show
+    Class "Waystone"
+    WaystoneTier >= 15
+    SetFontSize 43
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 245
+    PlayAlertSound 1 260
+    MinimapIcon 0 Yellow Square
+    PlayEffect Yellow
+
+# Tier 14: always-pick-up while you're in maps of tier 15 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 14
+    AreaLevel <= 79
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 13: always-pick-up while you're in maps of tier 14 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 13
+    AreaLevel <= 78
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 12: always-pick-up while you're in maps of tier 13 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 12
+    AreaLevel <= 77
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 11: always-pick-up while you're in maps of tier 12 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 11
+    AreaLevel <= 76
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 10: always-pick-up while you're in maps of tier 11 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 10
+    AreaLevel <= 75
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 9: always-pick-up while you're in maps of tier 10 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 9
+    AreaLevel <= 74
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 8: always-pick-up while you're in maps of tier 9 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 8
+    AreaLevel <= 73
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 7: always-pick-up while you're in maps of tier 8 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 7
+    AreaLevel <= 72
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 6: always-pick-up while you're in maps of tier 7 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 6
+    AreaLevel <= 71
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 5: always-pick-up while you're in maps of tier 6 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 5
+    AreaLevel <= 70
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 4: always-pick-up while you're in maps of tier 5 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 4
+    AreaLevel <= 69
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 3: always-pick-up while you're in maps of tier 4 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 3
+    AreaLevel <= 68
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 2: always-pick-up while you're in maps of tier 3 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 2
+    AreaLevel <= 67
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+# Tier 1: always-pick-up while you're in maps of tier 2 or lower
+Show
+    Class "Waystone"
+    WaystoneTier == 1
+    AreaLevel <= 66
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
+    MinimapIcon 1 Yellow Square
+    PlayEffect Yellow
+
+Show
+    Class "Waystone"
+    SetFontSize 34
+    SetTextColor 220 220 220 245
+    SetBorderColor 120 120 120 190
+    SetBackgroundColor 0 0 0 210
+    MinimapIcon 2 Grey Square
+
+
+# ==============================================================================
+#  [07] ENDGAME GEMS
+#       Uncut gem ItemLevel = gem level (max ~20), NOT area level.
+# ==============================================================================
+
+Show
+    Class "Uncut Skill" "Uncut Spirit"
+    ItemLevel >= 19
+    SetFontSize 42
+    SetTextColor 80 255 230 255
+    SetBorderColor 255 220 60 255
+    SetBackgroundColor 0 0 0 240
+    PlayAlertSound 1 230
+    MinimapIcon 1 Yellow Triangle
+    PlayEffect Yellow
+
+Show
+    Class "Uncut Spirit"
+    SetFontSize 38
+    SetTextColor 110 240 220 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Triangle
+    PlayEffect White
+
+Show
+    Class "Uncut Skill" "Uncut Support"
+    SetFontSize 34
+    SetTextColor 110 225 210 255
+    SetBorderColor 60 150 140 190
+    SetBackgroundColor 0 0 0 210
+    MinimapIcon 2 Grey Triangle
+
+
+# ==============================================================================
+#  [08] WORTH GRABBING — WHITE BEAM
+# ==============================================================================
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Regal Orb" "Orb of Alchemy" "Vaal Orb" "Orb of Chance" "Lesser Jeweller's Orb" "Artificer's Orb" "Gemcutter's Prism" "Glassblower's Bauble"
+    SetFontSize 38
+    SetTextColor 255 225 150 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Star
+    PlayEffect White
+
+Show
+    Class == "Stackable Currency"
+    BaseType "Essence of" "Catalyst"
+    SetFontSize 37
+    SetTextColor 255 225 150 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 225
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Diamond
+    PlayEffect White
+
+Show
+    Class == "Coin"
+    SetFontSize 38
+    SetTextColor 255 225 150 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Circle
+    PlayEffect White
+
+Show
+    Class == "Jewels"
+    Rarity == Rare
+    SetFontSize 38
+    SetTextColor 255 255 80 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 230
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Diamond
+    PlayEffect White
+
+
+# ==============================================================================
+#  [09] OPTIONAL CURRENCY & AUGMENTS — NO BEAM
+# ==============================================================================
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Arcanist's Etcher" "Armourer's Scrap" "Blacksmith's Whetstone" "Orb of Augmentation" "Orb of Transmutation"
+    SetFontSize 34
+    SetTextColor 235 215 160 255
+    SetBorderColor 110 100 80 190
+    SetBackgroundColor 0 0 0 210
+    MinimapIcon 2 Grey Star
+
+Show
+    Class == "Stackable Currency"
+    BaseType "Shard" "Splinter"
+    SetFontSize 33
+    SetTextColor 225 200 140 255
+    SetBorderColor 110 100 80 190
+    SetBackgroundColor 0 0 0 205
+    MinimapIcon 2 Grey Star
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Scroll of Wisdom"
+    SetFontSize 29
+    SetTextColor 200 200 200 230
+    SetBackgroundColor 0 0 0 185
+
+Show
+    Rarity == Normal
+    BaseType "Rune of" " Rune"
+    SetFontSize 34
+    SetTextColor 170 235 235 255
+    SetBorderColor 80 160 165 200
+    SetBackgroundColor 0 0 0 210
+    MinimapIcon 2 Grey Diamond
+
+Show
+    Class == "Augment"
+    SetFontSize 34
+    SetTextColor 170 235 235 255
+    SetBorderColor 80 160 165 200
+    SetBackgroundColor 0 0 0 210
+    MinimapIcon 2 Grey Diamond
+
+
+# ==============================================================================
+#  [10] GOLD (MAPS) & CURRENCY CATCH-ALL
+# ==============================================================================
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Gold"
+    StackSize >= 5000
+    SetFontSize 36
+    SetTextColor 255 215 0 255
+    SetBorderColor 200 160 40 220
+    SetBackgroundColor 0 0 0 215
+    MinimapIcon 2 Grey Circle
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Gold"
+    StackSize >= 1000
+    SetFontSize 30
+    SetTextColor 245 205 60 250
+    SetBackgroundColor 0 0 0 195
+
+Show
+    Class == "Stackable Currency"
+    BaseType == "Gold"
+    SetFontSize 24
+    SetTextColor 210 180 100 215
+    SetBackgroundColor 0 0 0 150
+
+# Any other / newly added currency: worth a look, never hidden
+Show
+    Class == "Stackable Currency"
+    SetFontSize 37
+    SetTextColor 255 225 150 255
+    SetBorderColor 220 220 220 230
+    SetBackgroundColor 0 0 0 225
+    PlayAlertSound 2 150
+    MinimapIcon 2 White Star
+    PlayEffect White
+
+
+# ==============================================================================
+#  [11] JEWELS, JEWELLERY & CHARMS (NO BEAM)
+# ==============================================================================
+
+Show
+    Class == "Jewels"
+    SetFontSize 34
+    SetTextColor 130 140 255 255
+    SetBorderColor 90 100 200 200
+    SetBackgroundColor 0 0 0 215
+    MinimapIcon 2 Grey Diamond
+
+Show
+    Class == "Rings" "Amulets" "Belts"
+    Rarity == Rare
+    SetFontSize 35
+    SetTextColor 255 255 80 255
+    SetBorderColor 200 200 80 190
+    SetBackgroundColor 0 0 0 220
+
+Show
+    Class == "Rings" "Amulets" "Belts"
+    Rarity == Magic
+    SetFontSize 30
+    SetTextColor 130 140 255 245
+    SetBackgroundColor 0 0 0 195
+
+Show
+    Class == "Rings" "Amulets" "Belts"
+    SetFontSize 29
+    SetTextColor 220 220 220 240
+    SetBackgroundColor 0 0 0 190
+
+Show
+    Class "Charm"
+    Rarity >= Magic
+    SetFontSize 31
+    SetTextColor 130 140 255 250
+    SetBorderColor 90 120 100 180
+    SetBackgroundColor 0 0 0 200
+
+Show
+    Class "Charm"
+    SetFontSize 27
+    SetTextColor 200 200 200 220
+    SetBackgroundColor 0 0 0 175
+
+
+# ==============================================================================
+#  [12] FLASKS (BEFORE SALVAGE, SO QUALITY FLASKS KEEP THEIR OWN LOOK)
+# ==============================================================================
+
+Show
+    Class "Life Flask" "Mana Flask"
+    Quality >= 1
+    SetFontSize 30
+    SetTextColor 220 220 220 255
+    SetBorderColor 140 140 140 200
+    SetBackgroundColor 0 0 0 200
+
+Show
+    Class "Life Flask" "Mana Flask"
+    ItemLevel >= 65
+    SetFontSize 27
+    SetTextColor 190 190 190 220
+    SetBackgroundColor 0 0 0 180
+
+Show
+    Class "Life Flask" "Mana Flask"
+    SetFontSize 24
+    SetTextColor 150 150 150 190
+    SetBackgroundColor 0 0 0 150
+
+
+# ==============================================================================
+#  [13] RARE GEAR & CRAFTING BASES (D3 YELLOW / WHITE, NO BEAM)
+#       Bigger in the campaign, where any rare might be an upgrade.
+# ==============================================================================
+
+Show
+    AreaLevel <= 64
+    Rarity == Rare
+    SetFontSize 37
+    SetTextColor 255 255 80 255
+    SetBorderColor 200 200 80 200
+    SetBackgroundColor 0 0 0 225
+
+Show
+    Rarity == Rare
+    ItemLevel >= 82
+    SetFontSize 34
+    SetTextColor 255 255 80 255
+    SetBorderColor 200 200 80 190
+    SetBackgroundColor 0 0 0 215
+
+Show
+    Rarity == Rare
+    SetFontSize 31
+    SetTextColor 255 255 80 235
+    SetBackgroundColor 0 0 0 195
+
+Show
+    Rarity == Normal
+    ItemLevel >= 81
+    SetFontSize 32
+    SetTextColor 255 255 255 255
+    SetBorderColor 200 200 200 210
+    SetBackgroundColor 0 0 0 215
+
+
+# ==============================================================================
+#  [14] SALVAGE (QUALITY & SOCKETED GEAR FOR SCRAPS / ARTIFICER'S SHARDS)
+#       Teal border = "salvage me"; text keeps its D3 rarity colour.
+# ==============================================================================
+
+Show
+    Sockets >= 2
+    Rarity == Magic
+    SetFontSize 30
+    SetTextColor 130 140 255 250
+    SetBorderColor 80 190 200 220
+    SetBackgroundColor 0 0 0 205
+
+Show
+    Quality >= 10
+    Rarity == Magic
+    SetFontSize 30
+    SetTextColor 130 140 255 250
+    SetBorderColor 80 190 200 220
+    SetBackgroundColor 0 0 0 205
+
+Show
+    Sockets >= 2
+    Rarity == Normal
+    SetFontSize 30
+    SetTextColor 225 225 225 250
+    SetBorderColor 80 190 200 220
+    SetBackgroundColor 0 0 0 205
+
+Show
+    Quality >= 10
+    Rarity == Normal
+    SetFontSize 30
+    SetTextColor 225 225 225 250
+    SetBorderColor 80 190 200 220
+    SetBackgroundColor 0 0 0 205
+
+Show
+    Sockets >= 1
+    Rarity <= Magic
+    SetFontSize 27
+    SetTextColor 190 195 220 225
+    SetBorderColor 70 130 140 170
+    SetBackgroundColor 0 0 0 185
+
+Show
+    Quality >= 1
+    Rarity <= Magic
+    SetFontSize 27
+    SetTextColor 190 195 220 225
+    SetBorderColor 70 130 140 170
+    SetBackgroundColor 0 0 0 185
+
+
+# ==============================================================================
+#  [15] CATCH-ALL — BIGGER IN THE CAMPAIGN, SHRUNK IN MAPS, HIDES NOTHING
+# ==============================================================================
+
+Show
+    AreaLevel <= 64
+    Rarity == Magic
+    SetFontSize 31
+    SetTextColor 105 120 255 240
+    SetBackgroundColor 0 0 0 185
+
+Show
+    AreaLevel <= 64
+    Rarity == Normal
+    SetFontSize 27
+    SetTextColor 200 200 200 215
+    SetBackgroundColor 0 0 0 160
+
+Show
+    Rarity == Magic
+    SetFontSize 25
+    SetTextColor 105 120 255 210
+    SetBackgroundColor 0 0 0 155
+
+Show
+    Rarity == Normal
+    SetFontSize 22
+    SetTextColor 175 175 175 180
+    SetBackgroundColor 0 0 0 130
+
+Show
+    SetFontSize 30
+    SetTextColor 225 225 225 240
+    SetBackgroundColor 0 0 0 190
