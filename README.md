@@ -2,6 +2,10 @@
 
 Diablo 3-style item filters for Path of Exile 2 (1.0). Black labels, rarity-coloured text, permanent light beams. Nothing is hidden.
 
+![Example drops with the v8 filter: red, orange, yellow and white beams over labelled items](docs/filter-preview.png)
+
+*Mockup of the labels, drawn with the filter's exact colours and font sizes; not an in-game screenshot.*
+
 | File | Levelling section tuned for |
 |---|---|
 | `poe2-allrounder-v8-witch.filter` | Chaos Witch: wands, staves, foci (sceptres secondary) |
